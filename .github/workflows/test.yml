@@ -1,0 +1,39 @@
+# The tests GitHub's GPU-less runners can run; test_cuda.py and test_jit.py need a GPU (sm_86+), so run them locally.
+# cubins builds every kernel for each arch, no GPU needed (test/cubins.py)
+name: Test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: '3.12'
+          activate-environment: true
+          enable-cache: true
+      - run: uv pip install ".[test]" --torch-backend=cpu  # skips PyTorch's CUDA build, as README's no-GPU install
+      - run: pytest test/test_cpu.py test/test_env.py
+      - run: python train.py --env Cartpole -e 20  # no GPU: falls back to flash on the cpu
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - run: make -C web -j all pages seeded
+      - run: node --no-liftoff test/web/train.mjs test/web/build/cartpole.wasm 1 0 n_epochs=5  # node 20 Liftoff hangs
+  cubins:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [sm_86, sm_90, sm_120]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: '3.12'
+          activate-environment: true
+          enable-cache: true
+      - run: uv pip install ".[test]" --torch-backend=cpu  # pip's nvcc comes with flashrl on Linux
+      - run: python test/cubins.py ${{ matrix.arch }}

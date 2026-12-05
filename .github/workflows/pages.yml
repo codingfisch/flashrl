@@ -1,0 +1,28 @@
+# Publishes web/ to GitHub Pages, only when started by hand (Actions tab > Deploy web > Run workflow, or
+# `gh workflow run pages.yml`). The index.html files (web/pages.mjs) and wasm files (web/Makefile) are built here, not
+# committed.
+name: Deploy web
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y clang lld  # clang's wasm32 target, wasm-ld
+      - run: make -C web -j all pages
+      - run: mkdir _site && cp -r web _site/web  # served at /flashrl/web/, as now
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5

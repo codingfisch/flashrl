@@ -1,19 +1,28 @@
 [build-system]
-requires = ['setuptools', 'wheel', 'Cython', 'numpy']
-build-backend = 'setuptools.build_meta'
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
-name = 'flashrl'
-version = '0.2.1'
-description = 'Fast reinforcement learning 💨'
-authors = [{name = 'codingfisch', email = 'l_fisc17@wwu.de'}]
-readme = 'README.md'
-dependencies = ['torch', 'Cython', 'tqdm', 'plotille', 'tensorboard']
+name = "flashrl"
+version = "1.0.0"
+description = "RL training in milliseconds with billions of steps per second"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "tplt",
+    "torch>=2.11",  # PyPI's Linux torch pins cuda-toolkit (CUDA 13) since 2.11
+    "cuda-toolkit[nvcc,cccl]; platform_system == 'Linux'",
+]
 
-[tool.setuptools]
-license-files = []
-packages = ['flashrl', 'flashrl.envs']
-include-package-data = true
+[project.optional-dependencies]
+test = ["pytest"]
+parity = ["gymnasium", "ale-py"]  # only for test/parity (pytest test --parity)
 
-[tool.setuptools.package-data]
-flashrl = ['envs/*.pyx', 'envs/*.c']
+[tool.hatch.build.targets.wheel]
+packages = ["flashrl"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/flashrl", "/README.md", "/LICENSE", "/pyproject.toml"]

@@ -1,0 +1,127 @@
+/* flashrl's styles. The first part is shared by index.html and the env pages (both inline all of it, pages.mjs). The
+   second is the env pages' alone: nested under body.page, so it doesn't reach index.html, and under :where(), so its
+   rules keep the specificity they'd have unnested. Set --app-max, the app's widest, in a <style> tag per page. */
+.github       { color: #888; }
+.github:hover { color: #fff; }
+.github svg   { display: block; width: 28px; height: 28px; fill: currentColor; }
+
+.group          { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+.group::before  { content: attr(aria-label); flex-basis: 100%; text-align: center; font-size: 12px;
+                  letter-spacing: .1em; text-transform: uppercase; color: #666; }
+#speed-label    { justify-content: center; min-width: 3.5em; padding: 0; }
+.group          { font: 16px sans-serif; }
+.group button   { display: flex; align-items: center; height: 36px; padding: 0 14px; font-size: 16px; color: #aaa;
+                  background: #282828; border: 1px solid #3a3a3a; border-radius: 6px; cursor: pointer; }
+.group button:not(:disabled):hover { background: #383838; color: #aaa; }
+.group svg      { width: 16px; height: 16px; fill: currentColor; }
+#train, #train-btn                           { color: #fff; background: #1a3d2a; border-color: #2d6644; }
+:is(#train, #train-btn):not(:disabled):hover { background: #22503a; color: #fff; }
+
+.seg                { display: flex; box-sizing: border-box; height: 36px; border: 1px solid #3a3a3a;
+                      border-radius: 6px; overflow: hidden; }
+.group .seg > *     { height: auto; border: 0; border-radius: 0; }
+.group .seg > * + * { border-left: 1px solid #3a3a3a; }
+.seg span           { display: flex; align-items: center; padding: 0 12px; font-size: 14px; color: #666; }
+/* the pressed button: index.html's aria-pressed, an env page's hidden checkbox */
+.group [aria-pressed="true"], .seg:has(:checked) [data-on="1"], .seg:not(:has(:checked)) [data-on="0"] {
+                      color: #fff; background: #3a3a3a; }
+
+.env-arrow        { position: absolute; top: 50%; translate: 0 -50%; width: 40px; height: 56px; padding: 0;
+                    display: flex; align-items: center; justify-content: center; color: #fff;
+                    background: rgb(0 0 0 / .35); border: 0; border-radius: 6px; opacity: 0; cursor: pointer;
+                    transition: opacity .2s; }
+@media (hover: none) { .env-arrow { opacity: .6; } }  /* touch: no hover to show them */
+.env-arrow.prev   { left: 6px; }
+.env-arrow.next   { right: 6px; }
+.env-arrow svg    { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.5;
+                    stroke-linecap: round; stroke-linejoin: round; }
+.env-dots         { position: absolute; bottom: 8px; left: 50%; translate: -50% 0; display: flex; gap: 6px;
+                    padding: 4px 6px; background: rgb(0 0 0 / .35); border-radius: 8px; }  /* the shown env */
+.env-dot          { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .4); }
+.env-dot.on       { background: #fff; }
+
+:where(body.page) {  /* :where: no extra specificity, so every rule below ranks as it did unnested */
+  margin: 0; box-sizing: border-box;  /* the reset below, for the body itself */
+  background: #181818; color: #555; font: 12px monospace; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; min-height: 100vh; gap: 12px;
+  padding: 48px 8px 8px;  /* the top: .back's */
+
+  * { margin: 0; box-sizing: border-box; }
+
+  #app, .panels, #play-mount { width: min(100%, var(--app-max)); }
+  #app  { height: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+  .back       { position: absolute; top: 8px; left: 8px; padding: 6px; color: #888; }
+  .github     { position: absolute; top: 8px; right: 8px; padding: 6px; }
+
+  .panels { display: flex; flex-direction: column; gap: 8px; }
+  .panel  { background: #1C1C1C; border-radius: 4px; padding: 10px 14px; }
+  summary                         { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+  summary > :first-child          { flex: 1; }  /* the title, which pushes a note and the +/- to the right */
+  summary::-webkit-details-marker { display: none; }
+  summary::after                  { content: '+'; font-size: 14px; padding: 0 4px; }
+  summary:hover::after            { color: #bbb; }
+  details[open] > summary         { margin-bottom: 6px; }
+  details[open] > summary::after  { content: '\2212'; }
+
+  button                      { background: #252525; border: 1px solid #383838; color: #888; border-radius: 3px;
+                                padding: 4px 10px; cursor: pointer; font: inherit; }
+  button:not(:disabled):hover { background: #2e2e2e; color: #bbb; }
+  button:disabled             { opacity: .35; cursor: default; }
+
+  .toggle-row     { display: flex; align-items: center; gap: 8px; }
+  .toggle-row:has(:checked) .toggle-label { color: #bbb; }  /* on: its label lit */
+  .switch         { position: relative; width: 38px; height: 22px; flex-shrink: 0; }
+  .switch input   { opacity: 0; width: 0; height: 0; }
+  .slider         { position: absolute; inset: 0; background: #2e2e2e; border-radius: 11px; transition: .2s;
+                    border: 1px solid #444; }
+  .slider::before { content: ''; position: absolute; width: 14px; height: 14px; background: #555; border-radius: 50%;
+                    left: 3px; top: 3px; transition: .2s; }
+  .switch input:checked + .slider         { background: #1a3d2a; border-color: #2d6644; }
+  .switch input:checked + .slider::before { background: #3a8a5a; transform: translateX(16px); }
+  .switch input:disabled + .slider        { opacity: .5; cursor: default; }
+
+  .stage            { position: relative; width: min(100%, var(--app-max)); }  /* the canvas, env arrows and dots */
+  .stage #app       { display: block; width: 100%; }
+  .stage:hover .env-arrow, .env-arrow:focus-visible { opacity: .7; }  /* off the game until wanted */
+  .env-arrow:not(:disabled):hover { background: rgb(0 0 0 / .55); color: #fff; opacity: 1; }
+  .back svg         { display: block; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.5;
+                      stroke-linecap: round; stroke-linejoin: round; }
+  .save-note        { color: #a55; font-size: 11px; margin-top: 8px; }
+  .save-note:empty  { display: none; }
+
+  .plot              { background: #141414; border-radius: 2px; margin-top: 4px; padding: 2px 4px 4px; }
+  .plot-head         { display: flex; gap: 8px; }
+  .plot-stat         { color: #555; margin-left: auto; }
+  .plot svg          { display: block; width: 100%; height: 100px; border-block: 1px solid #2a2a2a; }
+  .plot path         { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round;
+                       vector-effect: non-scaling-stroke; }
+  .train-time        { color: #555; font-size: 11px; text-align: right; margin-top: 4px; }
+  .train-time:empty  { display: none; }
+  .plot:nth-child(1) { color: #3a8a5a; }
+
+  .hp-grid           { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 4px 6px; }
+  .hp                { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .hp input, .hp select { background: #141414; border: 1px solid #333; color: #999; border-radius: 3px;
+                       padding: 2px 6px; width: 68px; font: 12px monospace; text-align: right;
+                       -moz-appearance: textfield; }
+  .hp input::-webkit-outer-spin-button, .hp input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .hp input:disabled { color: #444; border-color: #262626; }  /* fixed at build time */
+  .hp.tuned          { font-weight: bold; }
+  /* an env setting off its default */
+  .hp.changed, .toggle-row.changed .toggle-label, .seg.changed span { font-weight: bold; color: #888; }
+  .hp-note           { font-size: 11px; }
+  .env-reset         { cursor: pointer; font-size: 11px; text-decoration: underline; }
+  .env-reset:hover   { color: #bbb; }
+
+  .kv-grid    { display: grid; grid-template-columns: repeat(var(--cols, 2), auto auto); gap: 1px 14px;
+                line-height: 1.7; }
+  .grid-key   { white-space: nowrap; }
+  .grid-value { color: #999; text-align: right; }
+
+  nav         { color: #444; }
+  .touch-only { display: none; }
+  @media (pointer: coarse) { .keys-only { display: none; } .touch-only { display: inline; } }
+  a           { color: #444; text-decoration: none; }
+  a:hover     { color: #ccc; }
+}

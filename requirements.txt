@@ -1,5 +1,0 @@
-torch
-Cython
-tqdm
-plotille
-tensorboard
