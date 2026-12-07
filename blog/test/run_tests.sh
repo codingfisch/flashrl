@@ -13,3 +13,7 @@ for i in "${!CONFIGS[@]}"; do
     gcc test_cookie2.c -O3 -ffast-math -lm ${DFLAGS[$i]} && ./a.out && rm a.out
 done
 
+for i in "${!CONFIGS[@]}"; do
+    echo "--- File: cookie3.cu, Config: ${CONFIGS[$i]} ---"
+    nvcc test_cookie3.cu -arch=native -use_fast_math ${DFLAGS[$i]} && ./a.out && rm a.out
+done
