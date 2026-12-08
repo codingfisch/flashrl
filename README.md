@@ -26,7 +26,7 @@ See how each speedup was earned on the *Road to FlashRL*:
 |------|-------|
 | [RL in 100 Lines of PyTorch](https://codingfisch.github.io/2026/12/05/flashrl1.html) | 400x via a C env |
 | [RL in Pure C](https://codingfisch.github.io/2026/12/06/flashrl2.html) | Backprop by hand |
-| [RL in Pure CUDA](https://codingfisch.github.io/2026/12/07/flashrl3.html) | Another 65x on GPU |
+| [RL in Pure CUDA](https://codingfisch.github.io/2026/12/07/flashrl3.html) | Another 60x on GPU |
 | [RL on Tensor Cores](https://codingfisch.github.io/2026/12/08/flashrl4.html) | Another 3x via mma |
 | [Pong from Pixels in Seconds](https://codingfisch.github.io/2026/12/09/flashrl5.html) | Pong in seconds |
 

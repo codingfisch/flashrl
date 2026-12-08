@@ -17,3 +17,8 @@ for i in "${!CONFIGS[@]}"; do
     echo "--- File: cookie3.cu, Config: ${CONFIGS[$i]} ---"
     nvcc test_cookie3.cu -arch=native -use_fast_math ${DFLAGS[$i]} && ./a.out && rm a.out
 done
+
+for i in "${!CONFIGS[@]}"; do
+    echo "--- File: cookie4.cu, Config: ${CONFIGS[$i]} ---"
+    nvcc test_cookie4.cu -arch=native -use_fast_math ${DFLAGS[$i]} && ./a.out && rm a.out
+done
